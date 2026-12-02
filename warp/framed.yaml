@@ -1,0 +1,25 @@
+name: Framed
+accent: '#16a870'
+cursor: '#1abf7d'
+background: '#211f1c'
+foreground: '#dcd7ce'
+details: darker
+terminal_colors:
+  normal:
+    black: '#2e2b27'
+    red: '#d9806e'
+    green: '#8fb07a'
+    yellow: '#cfc072'
+    blue: '#8aaed6'
+    magenta: '#b998b0'
+    cyan: '#86b5aa'
+    white: '#cfcac2'
+  bright:
+    black: '#7d776e'
+    red: '#e89a8a'
+    green: '#a8c595'
+    yellow: '#ddd08a'
+    blue: '#a6c2e3'
+    magenta: '#cbb0c4'
+    cyan: '#a2c9bf'
+    white: '#ece8e1'

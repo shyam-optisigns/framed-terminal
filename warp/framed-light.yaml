@@ -1,0 +1,25 @@
+name: Framed Light
+accent: '#0f7d52'
+cursor: '#0f7d52'
+background: '#ebe8e1'
+foreground: '#2a2724'
+details: lighter
+terminal_colors:
+  normal:
+    black: '#3b3733'
+    red: '#a33a2a'
+    green: '#4f6b3a'
+    yellow: '#7d7414'
+    blue: '#2f5482'
+    magenta: '#7a4f68'
+    cyan: '#2f6a62'
+    white: '#d6d0c6'
+  bright:
+    black: '#8a847c'
+    red: '#b94a38'
+    green: '#5f7d47'
+    yellow: '#958b1f'
+    blue: '#3d659a'
+    magenta: '#8c5d79'
+    cyan: '#3b7d74'
+    white: '#f5f3ef'

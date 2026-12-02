@@ -1,0 +1,338 @@
+{
+  "name": "lumen-framed",
+  "version": "0.1.18",
+  "description": "Fork of lumen restyled in the Framed palette: gold-band prompts, turn dividers, left-rail tool rows, label headings.",
+  "author": {
+    "name": "Duy Nguyen"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mod",
+    "theme",
+    "markdown",
+    "mermaid",
+    "charts",
+    "terminal",
+    "cockpit"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "description": "Draw replies with lumen. Off falls back to Claude Code's own renderer.",
+      "default": true
+    },
+    "theme": {
+      "type": "string",
+      "title": "Theme",
+      "description": "auto follows your Warp theme: framed-light when Warp uses a light theme, framed otherwise. Or pick any palette.",
+      "default": "auto",
+      "options": [
+        "auto",
+        "framed-light",
+        "framed",
+        "catppuccin-mocha",
+        "catppuccin-latte",
+        "tokyo-night",
+        "dracula",
+        "nord",
+        "gruvbox-dark",
+        "gruvbox-light",
+        "github-dark",
+        "github-light",
+        "rose-pine",
+        "rose-pine-dawn",
+        "everforest",
+        "one-dark",
+        "solarized-dark",
+        "solarized-light",
+        "optidev",
+        "optisigns",
+        "okabe-ito",
+        "high-contrast",
+        "mono",
+        "random"
+      ]
+    },
+    "band": {
+      "type": "boolean",
+      "title": "Cockpit band",
+      "description": "Show context, cost, rate limits and git status in a band above the prompt. Off (default) puts a short version on the hint line under the prompt.",
+      "default": false
+    },
+    "agents": {
+      "type": "boolean",
+      "title": "Agent cards",
+      "description": "Agent cards, the agents chip in the band, agent stats in the spinner and the /lumen agents pane. Off leaves Claude Code's own agent rows.",
+      "default": true
+    },
+    "diagramHints": {
+      "type": "boolean",
+      "title": "Diagram hints",
+      "description": "Tell the model (about 150 tokens per prompt) that tables, alerts, mermaid diagrams and charts render here.",
+      "default": true
+    },
+    "graphics": {
+      "type": "string",
+      "title": "Charts",
+      "description": "auto: bar/line/pie charts draw as pixel graphics where the surface can (terminal Raster, desktop SVG). text: always text art.",
+      "default": "auto",
+      "options": [
+        "auto",
+        "text"
+      ]
+    },
+    "toolOutput": {
+      "type": "string",
+      "title": "Tool output",
+      "description": "full: Claude Code's own tool output plus lumen cards. quiet: calls that only read (Read, Grep, Glob, read-only shell) draw one summary line; edits show a diff card; errors always show.",
+      "default": "full",
+      "options": [
+        "full",
+        "quiet"
+      ]
+    },
+    "diffCards": {
+      "type": "boolean",
+      "title": "Diff cards",
+      "description": "Draw Edit and Write calls as a diff card with +/- stats.",
+      "default": true
+    },
+    "linear": {
+      "type": "boolean",
+      "title": "Screen-reader mode",
+      "description": "Linear plain text: no boxes, borders or colors; tables and lists read out row by row.",
+      "default": false
+    },
+    "toolRows": {
+      "type": "boolean",
+      "title": "Compact tool rows",
+      "description": "Draw each tool call and each collapsed group as one quiet line with a status dot (Used 3 claude-in-chrome computers \u00b7 1 failed \u25cf).",
+      "default": true
+    },
+    "promptStyle": {
+      "type": "string",
+      "title": "Your prompt style",
+      "description": "bubble: a rounded box. bar: an accent bar. chevron: a bold \u203a. off: Claude Code's own row.",
+      "default": "band",
+      "options": [
+        "band",
+        "bubble",
+        "bar",
+        "chevron",
+        "off"
+      ]
+    },
+    "headingStyle": {
+      "type": "string",
+      "title": "Heading style",
+      "description": "banner: a box around H1, a heavy rule under H2. bold, underline, or uppercase H1.",
+      "default": "label",
+      "options": [
+        "label",
+        "banner",
+        "bold",
+        "underline",
+        "uppercase"
+      ]
+    },
+    "tableStyle": {
+      "type": "string",
+      "title": "Table style",
+      "description": "box: every cell boxed, double line under the header. rules, grid or minimal.",
+      "default": "fill",
+      "options": [
+        "fill",
+        "box",
+        "rules",
+        "grid",
+        "minimal"
+      ]
+    },
+    "taskStyle": {
+      "type": "string",
+      "title": "Task list style",
+      "description": "checks ([ ] [\u2713]), ticks (\u25cb \u2713), box (\u25a1 \u2713), progress (ticks plus a done-count bar).",
+      "default": "ticks",
+      "options": [
+        "checks",
+        "ticks",
+        "box",
+        "progress"
+      ]
+    },
+    "toolStyle": {
+      "type": "string",
+      "title": "Tool row style",
+      "description": "chat: dim rows on the right. tree-dim / tree-bold: tucked under the sentence. classic: bold, full brightness.",
+      "default": "rail",
+      "options": [
+        "rail",
+        "chat",
+        "tree-dim",
+        "tree-bold",
+        "classic"
+      ]
+    },
+    "clock": {
+      "type": "string",
+      "title": "Clock",
+      "description": "Show when you sent each prompt and when each turn finished.",
+      "default": "12h",
+      "options": [
+        "off",
+        "24h",
+        "12h"
+      ]
+    },
+    "highlightNumbers": {
+      "type": "boolean",
+      "title": "Highlight numbers",
+      "description": "Numbers, versions, durations, sizes and percentages in the number color.",
+      "default": true
+    },
+    "highlightPaths": {
+      "type": "boolean",
+      "title": "Highlight paths",
+      "description": "File paths in the path color.",
+      "default": true
+    },
+    "copyButtons": {
+      "type": "boolean",
+      "title": "Copy buttons",
+      "description": "Copy buttons on code, tables, lists, quotes, diagrams and replies.",
+      "default": true
+    },
+    "refLinks": {
+      "type": "boolean",
+      "title": "Link MR and issue refs",
+      "description": "Turn !123 (GitLab merge request) and #12 (issue) in replies into links to the current repo's page, read from the git origin remote.",
+      "default": true
+    },
+    "mermaid": {
+      "type": "boolean",
+      "title": "Draw mermaid",
+      "description": "Draw ```mermaid blocks as diagrams. Off shows the source.",
+      "default": true
+    },
+    "mermaidAscii": {
+      "type": "boolean",
+      "title": "ASCII diagrams",
+      "description": "Use + - | instead of box-drawing characters in diagrams.",
+      "default": false
+    },
+    "codeHighlight": {
+      "type": "string",
+      "title": "Code colors",
+      "description": "lumen: code blocks and diffs use the lumen theme's colors, so they match the rest of the reply whatever Claude Code theme you run. engine: Claude Code's own highlighter, colored by Claude Code's /config theme.",
+      "default": "lumen",
+      "options": [
+        "lumen",
+        "engine"
+      ]
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "background color",
+      "description": "Override the theme's background color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "accentColor": {
+      "type": "string",
+      "title": "accent color",
+      "description": "Override the theme's accent color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "textColor": {
+      "type": "string",
+      "title": "text color",
+      "description": "Override the theme's text color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "mutedColor": {
+      "type": "string",
+      "title": "muted color",
+      "description": "Override the theme's muted color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "headingColor": {
+      "type": "string",
+      "title": "heading color",
+      "description": "Override the theme's heading color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "tableHeaderColor": {
+      "type": "string",
+      "title": "tableHeader color",
+      "description": "Override the theme's tableHeader color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "borderColor": {
+      "type": "string",
+      "title": "border color",
+      "description": "Override the theme's border color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "numberColor": {
+      "type": "string",
+      "title": "number color",
+      "description": "Override the theme's number color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "pathColor": {
+      "type": "string",
+      "title": "path color",
+      "description": "Override the theme's path color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "linkColor": {
+      "type": "string",
+      "title": "link color",
+      "description": "Override the theme's link color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "inlineCodeColor": {
+      "type": "string",
+      "title": "inlineCode color",
+      "description": "Override the theme's inlineCode color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "successColor": {
+      "type": "string",
+      "title": "success color",
+      "description": "Override the theme's success color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "warningColor": {
+      "type": "string",
+      "title": "warning color",
+      "description": "Override the theme's warning color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "dangerColor": {
+      "type": "string",
+      "title": "danger color",
+      "description": "Override the theme's danger color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "infoColor": {
+      "type": "string",
+      "title": "info color",
+      "description": "Override the theme's info color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "tipColor": {
+      "type": "string",
+      "title": "tip color",
+      "description": "Override the theme's tip color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    },
+    "importantColor": {
+      "type": "string",
+      "title": "important color",
+      "description": "Override the theme's important color: #rgb, #rrggbb, rgb(r,g,b), ansi256(n) or a name like red. Empty keeps the theme.",
+      "default": ""
+    }
+  }
+}

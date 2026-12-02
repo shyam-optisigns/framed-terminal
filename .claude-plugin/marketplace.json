@@ -1,0 +1,7 @@
+{
+  "name": "framed",
+  "owner": { "name": "local" },
+  "plugins": [
+    { "name": "lumen-framed", "source": "./", "description": "lumen restyled in the Framed palette" }
+  ]
+}
